@@ -296,7 +296,7 @@ export default function App() {
 )}
                  </div>
                   </article>
-                ))}
+                )}
               </div>
             </section>
 
