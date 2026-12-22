@@ -184,13 +184,9 @@ export default function App() {
     } else {
       setCart(current => ({ ...current, [product.id]: (current[product.id] ?? 0) + quantity }))
       setNotice({ productId: product.id, ok: true, title: quantity === 1 ? '¡Artículo aprobado!' : `¡${quantity} unidades aprobadas!`, message: `Agregaste ${quantity === 1 ? '1 unidad' : `${quantity} unidades`} de «${product.name}» a tu envío.` })
-   setTimeout(() => {
-        const caja = document.getElementById('caja-envio')
-        if (caja && window.matchMedia('(max-width: 1023px)').matches) {
-          const y = caja.getBoundingClientRect().top + window.scrollY - 16
-          window.scrollTo({ top: y, behavior: 'smooth' })
-        }
-      }, 200)
+  setTimeout(() => {
+        document.getElementById('caja-envio')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+      }, 250)
     }
   }
   function remove(product: Product, all = false) {
