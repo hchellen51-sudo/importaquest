@@ -279,7 +279,21 @@ export default function App() {
                     <button type="button" aria-label={`Agregar ${product.name} al envío`} onClick={() => add(product)} className="grid size-11 place-items-center rounded-xl text-[#e4d2ff] hover:bg-[#3c2a57]"><span className="grid size-8 place-items-center rounded-[9px] border border-[#614982] bg-[#302241]"><Icon name="plus" size={18}/></span></button>
                   </div>
                   {product.trialQuantity !== undefined && <button type="button" aria-label={`Probar ${product.trialQuantity} unidades de ${product.name}`} onClick={() => add(product, product.trialQuantity)} className={`${buttonBase} mb-1 w-full border border-[#614982] bg-[#302241] text-[#e4d2ff] hover:bg-[#3c2a57]`}>Probar {product.trialQuantity} unidades</button>}
-                  {notice?.productId === product.id && <div aria-hidden="true" className={`mb-1 rounded-lg px-2 py-2 text-sm lg:hidden ${notice.ok ? 'bg-[#18352f] text-[#beffe9]' : 'bg-[#3b2331] text-[#ffd2dc]'}`}><p className="flex items-center gap-2 font-bold"><Icon name={notice.ok ? 'check' : 'info'} size={16}/>{notice.title}</p>{!notice.ok && <p className="mt-1">{notice.message}</p>}{notice.taxEstimate && <TaxBreakdown estimate={notice.taxEstimate}/>}</div>}
+                  {notice?.productId === product.id && (
+  <div className={`mb-1 rounded-lg px-2.5 py-2 text-sm lg:hidden ${notice.ok ? 'bg-[#18352f] text-[#beffe9]' : 'bg-[#3b2331] text-[#ffd2dc]'}`}>
+    <p className="font-bold">{notice.title}</p>
+    <p className="mt-0.5 text-xs opacity-90">{notice.message}</p>
+    {notice.ok && (
+      <button
+        type="button"
+        onClick={() => document.getElementById('caja-envio')?.scrollIntoView()}
+        className="mt-2 w-full rounded-lg bg-[#bda2ff] px-3 py-1.5 text-center text-xs font-extrabold text-[#180e26] shadow"
+      >
+        Ir a Validar envío ↓
+      </button>
+    )}
+  </div>
+)}
                  </div>
                   </article>
                 ))}
