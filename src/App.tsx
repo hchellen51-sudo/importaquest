@@ -217,9 +217,9 @@ export default function App() {
         <div className="mx-auto flex min-h-[72px] max-w-[1360px] flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2 sm:px-8 lg:px-12">
           <div className="flex items-center gap-3">
             <span className="grid size-10 place-items-center rounded-[13px] bg-[#bda2ff] text-[#21123f]"><Icon name="box" size={23}/></span>
-            <span className="font-display text-xl font-extrabold tracking-[-.045em]">Importa<span className="text-[#c6abff]">Quest</span></span>
-          </div><div className="bg-white/95 rounded-xl px-2.5 py-1 shadow-md flex items-center justify-center">
+            <div className="bg-white/95 rounded-xl px-2.5 py-1 shadow-md flex items-center justify-center">
   <iframe src="/logo-v-alas-animado.html" title="Logo" className="h-10 w-28 border-0 overflow-hidden pointer-events-none" />
+</div>
 </div>
           <nav aria-label="Opciones del juego" className="flex items-center gap-1 sm:gap-3">
             <button type="button" onClick={() => open('rules')} className={`${buttonBase} px-2 text-[#d8cde9] hover:bg-[#2a223d] sm:px-3`}><Icon name="help" size={17}/> <span>Reglas</span></button>
@@ -244,7 +244,14 @@ export default function App() {
             <div><h2 className="text-sm font-extrabold">{rule.title}</h2><p className="mt-0.5 text-sm text-[#c8bcd9]">{rule.description}</p></div>
           </div>)}
         </section>
-
+<div className="mt-5 rounded-2xl border border-[#8b5cf6]/50 bg-[#26163a] p-4 shadow-lg">
+  <p className="text-xs font-extrabold uppercase tracking-wider text-[#c9a9ff]">¿Cómo ganar el reto?</p>
+  <div className="mt-2 grid gap-2 text-sm text-[#e8def8] sm:grid-cols-3">
+    <div className="rounded-xl bg-[#180e26] px-3 py-2"><strong>1. Elige país:</strong> Selecciona artículos de <strong>Estados Unidos 🇺🇸</strong>.</div>
+    <div className="rounded-xl bg-[#180e26] px-3 py-2"><strong>2. Arma tu caja:</strong> Toca el botón <strong>+</strong> (máx. 6 unidades y menos de <strong>US$200</strong>).</div>
+    <div className="rounded-xl bg-[#180e26] px-3 py-2"><strong>3. Gana:</strong> Presiona el botón morado <strong>Validar envío</strong>.</div>
+  </div>
+</div>
         <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_330px] xl:grid-cols-[minmax(0,1fr)_358px]">
           <section aria-labelledby="catalog-title" className="min-w-0">
             <div className="flex items-center gap-2 text-xs font-extrabold tracking-[.16em] text-[#cdb2ff]"><Icon name="grid" size={15}/> ZONA DE COMPRA</div>
