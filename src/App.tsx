@@ -159,9 +159,6 @@ export default function App() {
   const smallPartCount = cartItems.reduce((sum, product) => sum + (product.smallPart ? cart[product.id] ?? 0 : 0), 0)
   const count = standardCount + smallPartCount
   const total = cartItems.reduce((sum, product) => sum + (cart[product.id] ?? 0) * product.price, 0) 
-  useEffect(() => {
-  modal.current?.showModal()
-}, [])
   
   function add(product: Product, quantity = 1) {
     if (product.price > limit) {
