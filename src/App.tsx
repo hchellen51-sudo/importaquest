@@ -185,7 +185,7 @@ export default function App() {
       setCart(current => ({ ...current, [product.id]: (current[product.id] ?? 0) + quantity }))
       setNotice({ productId: product.id, ok: true, title: quantity === 1 ? '¡Artículo aprobado!' : `¡${quantity} unidades aprobadas!`, message: `Agregaste ${quantity === 1 ? '1 unidad' : `${quantity} unidades`} de «${product.name}» a tu envío.` })
   setTimeout(() => {
-        document.getElementById('caja-envio')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+        document.getElementById('caja-envio')?.scrollIntoView({ behavior: 'smooth', block: 'start })
       }, 250)
     }
   }
