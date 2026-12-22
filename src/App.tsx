@@ -215,7 +215,9 @@ export default function App() {
           <div className="flex items-center gap-3">
             <span className="grid size-10 place-items-center rounded-[13px] bg-[#bda2ff] text-[#21123f]"><Icon name="box" size={23}/></span>
             <span className="font-display text-xl font-extrabold tracking-[-.045em]">Importa<span className="text-[#c6abff]">Quest</span></span>
-          </div> <iframe src="/logo-v-alas-animado.html" title="Logo" className="h-12 w-32 border-0 overflow-hidden" />
+          </div><div className="bg-white/95 rounded-xl px-2.5 py-1 shadow-md flex items-center justify-center">
+  <iframe src="/logo-v-alas-animado.html" title="Logo" className="h-10 w-28 border-0 overflow-hidden pointer-events-none" />
+</div>
           <nav aria-label="Opciones del juego" className="flex items-center gap-1 sm:gap-3">
             <button type="button" onClick={() => open('rules')} className={`${buttonBase} px-2 text-[#d8cde9] hover:bg-[#2a223d] sm:px-3`}><Icon name="help" size={17}/> <span>Reglas</span></button>
             <button type="button" onClick={reset} className={`${buttonBase} border border-[#403452] px-2 text-[#ede4fb] hover:bg-[#2a223d] sm:px-3`}><Icon name="reset" size={16}/> <span>Reiniciar</span></button>
