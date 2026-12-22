@@ -248,7 +248,7 @@ Prueba artículos de distintos países y descubre cuáles pasan.
 {notice.ok && (
 <button
 type="button"
-onClick={() => document.getElementById('caja-envio')?.scrollIntoView()}
+onClick={() => open('success')}
 className="mt-2 w-full rounded-lg bg-[#bda2ff] px-3 py-1.5 text-center text-xs font-extrabold text-[#180e26] shadow"
 >
 Ir a Validar envío ↓
@@ -308,7 +308,23 @@ No paga impuestos (0% arancel y 0% IVA). El transporte es adicional según el pe
 
 {dialog === 'success' && <button type="button" onClick={() => modal.current?.close()} className={${buttonBase} border border-[#58456e] hover:bg-[#38294e]}>Seguir jugando}
 <button type="button" className={mainButton} onClick={dialog === 'rules' ? () => modal.current?.close() : reset}>{dialog === 'rules' ? '¡A jugar!' : 'Nuevo envío'}
-
+{count > 0 && (
+        <div className="fixed inset-x-0 bottom-0 z-50 border-t border-[#8b5cf6] bg-[#221636] p-3 shadow-2xl lg:hidden">
+          <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-xs font-bold text-[#9ef5d8]">✓ {count === 1 ? '1 artículo aprobado' : `${count} artículos aprobados`}</p>
+              <p className="text-sm font-extrabold text-white">Total: {money(total)} <span className="text-xs font-normal text-[#c8bcd9]">(+ flete)</span></p>
+            </div>
+            <button
+              type="button"
+              onClick={() => open('success')}
+              className="shrink-0 rounded-xl bg-[#bda2ff] px-4 py-2.5 text-sm font-extrabold text-[#180e26] shadow-lg active:scale-95"
+            >
+              Validar envío →
+            </button>
+          </div>
+        </div>
+      )}
 
 
 
