@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { DragEvent, ReactNode } from 'react'
 
 const countries = [
@@ -158,8 +158,11 @@ export default function App() {
   const standardCount = cartItems.reduce((sum, product) => sum + (product.smallPart ? 0 : cart[product.id] ?? 0), 0)
   const smallPartCount = cartItems.reduce((sum, product) => sum + (product.smallPart ? cart[product.id] ?? 0 : 0), 0)
   const count = standardCount + smallPartCount
-  const total = cartItems.reduce((sum, product) => sum + (cart[product.id] ?? 0) * product.price, 0)
-
+  const total = cartItems.reduce((sum, product) => sum + (cart[product.id] ?? 0) * product.price, 0) 
+  useEffect(() => {
+  modal.current?.showModal()
+}, [])
+  
   function add(product: Product, quantity = 1) {
     if (product.price > limit) {
       setNotice({
