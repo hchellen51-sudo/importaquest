@@ -184,7 +184,11 @@ export default function App() {
     } else {
       setCart(current => ({ ...current, [product.id]: (current[product.id] ?? 0) + quantity }))
       setNotice({ productId: product.id, ok: true, title: quantity === 1 ? '¡Artículo aprobado!' : `¡${quantity} unidades aprobadas!`, message: `Agregaste ${quantity === 1 ? '1 unidad' : `${quantity} unidades`} de «${product.name}» a tu envío.` })
-    }
+    } if (window.innerWidth < 1024) {
+        setTimeout(() => {
+          document.getElementById('caja-envio')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }, 150)
+      }
   }
 
   function remove(product: Product, all = false) {
@@ -274,12 +278,13 @@ export default function App() {
                   </div>
                   {product.trialQuantity !== undefined && <button type="button" aria-label={`Probar ${product.trialQuantity} unidades de ${product.name}`} onClick={() => add(product, product.trialQuantity)} className={`${buttonBase} mb-1 w-full border border-[#614982] bg-[#302241] text-[#e4d2ff] hover:bg-[#3c2a57]`}>Probar {product.trialQuantity} unidades</button>}
                   {notice?.productId === product.id && <div aria-hidden="true" className={`mb-1 rounded-lg px-2 py-2 text-sm lg:hidden ${notice.ok ? 'bg-[#18352f] text-[#beffe9]' : 'bg-[#3b2331] text-[#ffd2dc]'}`}><p className="flex items-center gap-2 font-bold"><Icon name={notice.ok ? 'check' : 'info'} size={16}/>{notice.title}</p>{!notice.ok && <p className="mt-1">{notice.message}</p>}{notice.taxEstimate && <TaxBreakdown estimate={notice.taxEstimate}/>}</div>}
-                </div>
-              </article>)}
-            </div>
-          </section>
+                 </div>
+                  </article>
+                ))}
+              </div>
+            </section>
 
-          <aside aria-labelledby="shipment-title" className="rounded-[20px] border border-[#3b2e52] bg-[#1b1629] lg:sticky lg:top-4" onDragOver={event => { event.preventDefault(); event.dataTransfer.dropEffect = 'copy'; setDragOver(true) }} onDragLeave={event => { if (!(event.relatedTarget instanceof Node) || !event.currentTarget.contains(event.relatedTarget)) setDragOver(false) }} onDrop={drop}>
+            <aside id="caja-envio" aria-labelledby="shipment-title" className="rounded-[20px] border border-[#3b2e52] bg-[#1b1629] lg:sticky lg:top-4" onDragOver={(event) => { event.preventDefault(); event.dataTransfer.dropEffect = 'copy'; setDragOver(true) }} onDragLeave={(event) => { if (!event.relatedTarget instanceof Node || !event.currentTarget.contains(event.relatedTarget)) setDragOver(false) }} onDrop={handleDrop}>
             <div className="flex items-center gap-3 border-b border-[#322843] px-4 py-4 sm:px-5">
               <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#35254d] text-[#d3b8ff]"><Icon name="box" size={23}/></span>
               <div className="min-w-0 flex-1"><h2 id="shipment-title" className="font-display text-xl font-extrabold tracking-[-.035em]">Tu envío</h2><p className="text-sm text-[#c8bcd9]">Control de aduana</p></div>
