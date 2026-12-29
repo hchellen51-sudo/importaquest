@@ -8,6 +8,7 @@ const countries = [
 ] as const
 type Country = typeof countries[number]['id']
 type Art = 'headphones' | 'shoes' | 'camera' | 'keyboard' | 'bag' | 'watch' | 'laptop' | 'valve' | 'led'
+
 const products: { id: Art; name: string; country: Country; price: number; color: string; ink: string; tint: string; smallPart?: boolean; trialQuantity?: number }[] = [
   { id: 'laptop', name: 'Computadora portátil', country: 'us', price: 189, color: '#B7ACFF', ink: '#6A60B2', tint: '#26213F', trialQuantity: 7 },
   { id: 'valve', name: 'Válvula pequeña', country: 'us', price: 1.25, color: '#FFC487', ink: '#B37347', tint: '#392820', smallPart: true, trialQuantity: 100 },
@@ -21,6 +22,7 @@ const products: { id: Art; name: string; country: Country; price: number; color:
 ]
 type Product = typeof products[number]
 type IconName = 'box' | 'reset' | 'help' | 'pin' | 'tag' | 'layers' | 'plus' | 'arrow' | 'check' | 'close' | 'truck' | 'info' | 'trash' | 'grid'
+
 const paths: Record<IconName, ReactNode> = {
   box: <><path d="m12 3 8.5 4.5v9L12 21l-8.5-4.5v-9L12 3Z"/><path d="m3.5 7.5 8.5 4.6 8.5-4.6M12 12.1V21M8 5.2l8.5 4.6"/></>,
   reset: <><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></>,
@@ -38,295 +40,259 @@ const paths: Record<IconName, ReactNode> = {
   grid: <><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></>,
 }
 
+const puzzlePieces = [
+  { id: 0, label: '🎁', text: '1 LIBRA' },
+  { id: 1, label: '✈️', text: 'GRATIS' },
+  { id: 2, label: '📦', text: 'DESDE 4 LB' },
+  { id: 3, label: '👤', text: '1X CLIENTE' },
+  { id: 4, label: '🇨🇴', text: 'MIAMI - COL' },
+  { id: 5, label: '⭐', text: '¡PREMIO!' },
+]
+const couponCode = '1LIBRAGRATIS'
 function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">{paths[name]}</svg>
 }
 
 function Flag({ country }: { country: Country }) {
   return <svg aria-hidden="true" className="shrink-0 rounded-[2px]" width="18" height="13" viewBox="0 0 18 13">
-    {country === 'us' ? <><path fill="#fff" d="M0 0h18v13H0z"/><path stroke="#db5369" strokeWidth="1" d="M0 .5h18M0 2.5h18M0 4.5h18M0 6.5h18M0 8.5h18M0 10.5h18M0 12.5h18"/><path fill="#464c95" d="M0 0h8v7H0z"/><path stroke="#fff" strokeDasharray="1 1.4" d="M1 1.5h6M1 3.5h6M1 5.5h6"/></> : country === 'es' ? <><path fill="#e24957" d="M0 0h18v13H0z"/><path fill="#ffcf60" d="M0 3h18v7H0z"/><path fill="#bb3c44" d="M5 5h2v3H5z"/></> : <><path fill="#de4551" d="M0 0h18v13H0z"/><path fill="#ffe16b" d="m4 1.5.7 1.8 1.8.1-1.4 1.1.4 1.8L4 5.3 2.5 6.3l.4-1.8-1.4-1.1 1.8-.1zM7 2h1v1H7zm1 2h1v1H8zM7 6h1v1H7z"/></>}
-  </svg>
-}
-
-function HeroArt() {
-  return <svg aria-hidden="true" viewBox="0 0 560 296" fill="none" className="h-full w-full">
-    <defs>
-      <radialGradient id="orb"><stop stopColor="#543894"/><stop offset="1" stopColor="#281b51"/></radialGradient>
-      <linearGradient id="parcelTop" x1="240" y1="66" x2="391" y2="142" gradientUnits="userSpaceOnUse"><stop stopColor="#e0c8ff"/><stop offset="1" stopColor="#ab80ff"/></linearGradient>
-      <linearGradient id="parcelLeft" x1="234" y1="112" x2="320" y2="233" gradientUnits="userSpaceOnUse"><stop stopColor="#ac80ff"/><stop offset="1" stopColor="#7950d6"/></linearGradient>
-      <linearGradient id="parcelRight" x1="395" y1="110" x2="315" y2="231" gradientUnits="userSpaceOnUse"><stop stopColor="#8155df"/><stop offset="1" stopColor="#5633aa"/></linearGradient>
-      <pattern id="heroDots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#aa82fa" opacity=".35"/></pattern>
-    </defs>
-    <path fill="url(#heroDots)" d="M74 18h452v262H74z" opacity=".67"/>
-    <circle cx="319" cy="146" r="122" fill="url(#orb)" stroke="#885ec8" strokeOpacity=".47"/>
-    <circle cx="319" cy="146" r="133" stroke="#a079e6" strokeOpacity=".25" strokeDasharray="3 7"/>
-    <path d="M197 146h244M215 83h209m-209 126h209M319 24v244" stroke="#a888e5" strokeOpacity=".23"/>
-    <ellipse cx="319" cy="146" rx="74" ry="122" stroke="#a888e5" strokeOpacity=".25"/>
-    <ellipse cx="319" cy="146" rx="33" ry="122" stroke="#a888e5" strokeOpacity=".22"/>
-    <path d="M130 202c-67-1 51-87 153-112 109-27 234-23 218 17-8 21-58 56-123 81-65 25-210 52-248 14Z" stroke="#c1a4fa" strokeWidth="1.5" strokeDasharray="5 7" opacity=".73"/>
-    <ellipse cx="318" cy="227" rx="92" ry="12" fill="#180d33" opacity=".48"/>
-    <path d="m231 106 85-43 87 43-87 45-85-45Z" fill="url(#parcelTop)" stroke="#dec5ff" strokeWidth="1.3" strokeLinejoin="round"/>
-    <path d="m231 106 85 45v88l-85-46v-87Z" fill="url(#parcelLeft)" stroke="#bf9bfa" strokeWidth="1.2" strokeLinejoin="round"/>
-    <path d="m316 151 87-45v87l-87 46v-88Z" fill="url(#parcelRight)" stroke="#a784f2" strokeWidth="1.2" strokeLinejoin="round"/>
-    <path d="m264 90 85 44 20-10-87-43-18 9Z" fill="#f4deff"/>
-    <path d="m349 134 20-10v29l-5-1-5 5-5-1-5 5v-27Z" fill="#c6a3ff"/>
-    <path d="m246 152 0 28 40 21v-28l-40-21Z" fill="#f3eaff"/>
-    <path d="m252 165 27 14m-27-8 15 8m-15-2 21 11" stroke="#8958d6" strokeWidth="1.6" strokeLinecap="round"/>
-    <path d="m384 179 7-4m-7 10 7-4" stroke="#c8a9ff" strokeWidth="2" strokeLinecap="round"/>
-    <path d="M444 57v20m-10-10h20M182 118v14m-7-7h14m240 95v16m-8-8h16M254 38v12m-6-6h12" stroke="#d6b6ff" strokeWidth="2" strokeLinecap="round"/>
-    <circle cx="208" cy="200" r="4" fill="#83ecd7"/><circle cx="474" cy="167" r="3" fill="#b991ff"/><circle cx="377" cy="40" r="3" fill="#83ecd7"/><circle cx="171" cy="69" r="2" fill="#b991ff"/>
-    <g transform="translate(481 120) rotate(15)">
-      <rect x="-17" y="-17" width="34" height="34" rx="10" fill="#30204d" stroke="#9d76de"/>
-      <path d="M6-8-10-2l7 2 3 7L6-8ZM-3 0l6-5" stroke="#e4caff" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round"/>
-    </g>
-    <g transform="translate(192 215) rotate(-12)">
-      <rect x="-18" y="-18" width="36" height="36" rx="11" fill="#193b3d" stroke="#65dfc6"/>
-      <path d="m-7 0 5 5L8-5" stroke="#8cf5d9" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/>
-    </g>
+    {country === 'us' ? <><path fill="#fff" d="M0 0h18v13H0z"/><path stroke="#db5369" strokeWidth="1" d="M0 .5h18M0 2.5h18M0 4.5h18M0 6.5h18M0 8.5h18M0 10.5h18M0 12.5h18"/><path fill="#464c95" d="M0 0h8v7H0z"/></> : country === 'es' ? <><path fill="#e24957" d="M0 0h18v13H0z"/><path fill="#ffcf60" d="M0 3h18v7H0z"/></> : <><path fill="#de4551" d="M0 0h18v13H0z"/><circle cx="5" cy="4" r="2" fill="#ffe16b"/></>}
   </svg>
 }
 
 function ProductArt({ product }: { product: Product }) {
-  const { id, color: c, ink: d } = product
-  const art: Record<Art, ReactNode> = {
-    laptop: <g transform="rotate(-9 100 64)"><rect x="53" y="27" width="94" height="64" rx="7" fill={d}/><rect x="56" y="25" width="88" height="61" rx="6" fill={c}/><rect x="62" y="32" width="76" height="47" rx="3" fill="#2c2251"/><path d="m74 69 18-18 12 11 15-17 11 12v14H74Z" fill={d}/><circle cx="115" cy="43" r="4" fill="#dfd5ff"/><path d="m56 86-19 12a5 5 0 0 0 5 6h116a5 5 0 0 0 5-6l-19-12Z" fill={c}/><path d="M85 97h30" stroke={d} strokeWidth="2" strokeLinecap="round"/></g>,
-    valve: <g transform="rotate(-14 100 64)"><path d="M65 63h70v28H65z" fill={d}/><rect x="44" y="59" width="29" height="36" rx="5" fill={c}/><rect x="127" y="59" width="29" height="36" rx="5" fill={c}/><path d="M51 63v28m7-28v28m7-28v28m69-28v28m7-28v28m7-28v28" stroke={d} strokeWidth="2"/><circle cx="100" cy="77" r="23" fill={c}/><circle cx="100" cy="77" r="15" fill={d}/><path d="m100 65 10 6v12l-10 6-10-6V71Z" fill={c}/><path d="M100 53V32m-22 0h44" stroke={c} strokeWidth="8" strokeLinecap="round"/><path d="M83 29h34" stroke="#FFE5C7" strokeWidth="2" strokeLinecap="round"/></g>,
-    led: <g transform="rotate(-12 100 64)"><rect x="53" y="38" width="99" height="62" rx="9" fill={d}/><rect x="48" y="33" width="99" height="62" rx="9" fill={c}/><path d="M57 57h14l11 11h34m-55 16h28l14-22h33m-17-19v9h17" stroke={d} strokeWidth="2" strokeLinejoin="round"/><rect x="88" y="61" width="20" height="17" rx="3" fill="#245349"/>{[62, 95, 128].map(x => <g key={x}><circle cx={x} cy="47" r="8" fill="#388d71"/><circle cx={x} cy="47" r="5" fill="#edffaf"/></g>)}<circle cx="135" cy="84" r="3" fill="#245349"/></g>,
-Usa el código con precaución.
-headphones: ,
-shoes: ,
-camera: ,
-keyboard: {[0, 1, 2].map(row => {Array.from({ length: 9 }, (_, col) => <rect key={col} x={45 + col * 12} y={44 + row * 10} width="9" height="7" rx="1.5" fill={(row + col) % 6 === 0 ? '#ffe3f4' : '#fbbadd'}/>)})},
-bag: ,
-watch: ,
+  return <div className="grid size-20 place-items-center rounded-2xl border border-white/15 text-3xl shadow-inner" style={{ backgroundColor: product.tint, color: product.color }}>
+    {product.id === 'laptop' ? '💻' : product.id === 'valve' ? '⚙️' : product.id === 'led' ? '💡' : product.id === 'headphones' ? '🎧' : product.id === 'shoes' ? '👟' : product.id === 'camera' ? '📷' : product.id === 'keyboard' ? '⌨️' : product.id === 'bag' ? '🎒' : '⌚'}
+  </div>
 }
-return 
 
-
-
-
-
-{art[id]}
-
-}
-const limit = 200
+const dutyFreeLimit = 200
+const courierMaxUsd = 2000
+const courierMaxLbs = 110
+const courierMaxCm = 150
 const standardLimit = 6
 const smallPartLimit = 100
 const tariffPercent = 10
 const vatPercent = 19
-const money = (value: number) => US$${value.toLocaleString('es', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-function estimateTaxes(price: number, quantity: number) {
-const base = Math.round(price * 100) * quantity
-const tariff = Math.round(base * tariffPercent / 100)
-const vat = Math.round((base + tariff) * vatPercent / 100)
-return { tariff: tariff / 100, vat: vat / 100, taxes: (tariff + vat) / 100, total: (base + tariff + vat) / 100 }
-}
-const rules: { icon: IconName; color: string; title: string; description: string }[] = [
-{ icon: 'pin', color: 'bg-[#2c224b] text-[#d5baff]', title: 'Origen: Estados Unidos', description: 'Otros orígenes pagan impuestos.' },
-{ icon: 'tag', color: 'bg-[#163b38] text-[#89ebce]', title: 'Menos de US$200 por unidad', description: Por encima de US$200: ${tariffPercent}% de arancel y ${vatPercent}% de IVA, incluso si viene de EE. UU. },
-{ icon: 'layers', color: 'bg-[#392841] text-[#f3b6e5]', title: 'Máximo 6 unidades por envío', description: 'Excepción: hasta 100 piezas pequeñas en total entre válvulas y circuitos LED.' },
-]
-type Notice = { productId: Art; ok: boolean; title: string; message: string; taxEstimate?: ReturnType }
-const buttonBase = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-bold transition-colors'
-const mainButton = ${buttonBase} bg-[#bda2ff] text-[#1a1030] hover:bg-[#d2bfff]
-function TaxBreakdown({ estimate }: { estimate: ReturnType }) {
-const rows = [
-{ label: Arancel (${tariffPercent}%), amount: estimate.tariff },
-{ label: IVA (${vatPercent}%), amount: estimate.vat },
-{ label: 'Impuestos estimados', amount: estimate.taxes },
-{ label: 'Total con impuestos', amount: estimate.total },
-]
-return 
+const money = (value: number) => `US$${value.toLocaleString('es', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 
-{rows.map(({ label, amount }, index) => <div key={label} className={flex flex-wrap justify-between gap-x-2 tabular-nums ${index >= 2 ? 'font-extrabold' : ''}}>
-{label}{money(amount)}
-)}
-El IVA se calcula sobre el precio más el arancel. No incluye flete ni seguro.
+function estimateTaxes(price: number, quantity: number) {
+  const base = Math.round(price * 100) * quantity
+  const isOver200 = price > dutyFreeLimit
+  const tariff = isOver200 ? Math.round(base * tariffPercent / 100) : 0
+  const vat = Math.round((base + tariff) * vatPercent / 100)
+  return { isOver200, tariff: tariff / 100, vat: vat / 100, taxes: (tariff + vat) / 100, total: (base + tariff + vat) / 100 }
+}
+
+const rules: { icon: IconName; color: string; title: string; description: string }[] = [
+  { icon: 'tag', color: 'bg-[#163b38] text-[#89ebce]', title: 'Hasta US$2.000 por envío', description: 'Hasta US$200: 0% arancel + 19% IVA. De US$200 a US$2.000: 10% arancel + 19% IVA (hay artículos exentos, ¡pregúntanos!).' },
+  { icon: 'truck', color: 'bg-[#2c224b] text-[#d5baff]', title: 'Menos de 110 lb y 150 cm', description: 'Peso máximo de 110 lb (50 kg) y ninguna dimensión puede superar 1,50 m (150 cm).' },
+  { icon: 'layers', color: 'bg-[#392841] text-[#f3b6e5]', title: 'Máximo 6 unidades por envío', description: 'Excepción: hasta 100 piezas pequeñas (válvulas y circuitos LED).' },
+]
+
+type Notice = { productId: Art; ok: boolean; title: string; message: string; taxEstimate?: ReturnType<typeof estimateTaxes> }
+const buttonBase = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-bold transition-colors'
+const mainButton = `${buttonBase} bg-[#bda2ff] text-[#1a1030] hover:bg-[#d2bfff]`
+
+function TaxBreakdown({ estimate }: { estimate: ReturnType<typeof estimateTaxes> }) {
+  const rows = [
+    { label: estimate.isOver200 ? `Arancel (${tariffPercent}%)` : 'Arancel (0% hasta US$200)', amount: estimate.tariff },
+    { label: `IVA (${vatPercent}% igual que en Colombia)`, amount: estimate.vat },
+    { label: 'Total impuestos', amount: estimate.taxes },
+    { label: 'Artículos + impuestos', amount: estimate.total },
+  ]
+  return <div className="mt-2 border-t border-white/15 pt-2 text-xs">
+    <dl className="grid gap-1">{rows.map(({ label, amount }, i) => <div key={label} className={`flex justify-between gap-2 tabular-nums ${i >= 2 ? 'font-extrabold' : ''}`}><dt>{label}</dt><dd>{money(amount)}</dd></div>)}</dl>
+    <p className="mt-2 leading-snug opacity-90">El transporte es adicional según el peso. Algunos artículos tienen exención especial: ¡pregúntanos!</p>
+  </div>
 }
 export default function App() {
-const [filter, setFilter] = useState<Country | 'all'>('all')
-const [cart, setCart] = useState<Partial<Record<Art, number>>>({})
-const [notice, setNotice] = useState<Notice | null>(null)
-const [dragOver, setDragOver] = useState(false)
-const [dialog, setDialog] = useState<'rules' | 'success'>('rules')
-const modal = useRef(null)
-const cartItems = products.filter(product => cart[product.id])
-const standardCount = cartItems.reduce((sum, product) => sum + (product.smallPart ? 0 : cart[product.id] ?? 0), 0)
-const smallPartCount = cartItems.reduce((sum, product) => sum + (product.smallPart ? cart[product.id] ?? 0 : 0), 0)
-const count = standardCount + smallPartCount
-const total = cartItems.reduce((sum, product) => sum + (cart[product.id] ?? 0) * product.price, 0)
-function add(product: Product, quantity = 1) {
-if (product.price > limit) {
-setNotice({
-productId: product.id,
-ok: false,
-title: 'Este artículo paga impuestos',
-message: ${product.name} cuesta ${money(product.price)} por unidad. No se agregó al envío del reto sin impuestos.,
-taxEstimate: estimateTaxes(product.price, quantity),
-})
-} else if (product.country !== 'us') {
-const country = countries.find(item => item.id === product.country)?.name
-setNotice({ productId: product.id, ok: false, title: 'Este artículo paga impuestos', message: ${product.name} viene de ${country}. Para este reto, elige un artículo de Estados Unidos. })
-} else if (product.price >= limit) {
-setNotice({ productId: product.id, ok: false, title: 'Fuera del límite', message: ${product.name} cuesta ${money(product.price)} por unidad. Para pasar sin impuestos en el juego, debe costar menos de US$200. })
-} else if ((product.smallPart ? smallPartCount : standardCount) + quantity > (product.smallPart ? smallPartLimit : standardLimit)) {
-const remaining = product.smallPart ? smallPartLimit - smallPartCount : standardLimit - standardCount
-const maximum = product.smallPart ? '100 piezas pequeñas entre válvulas y circuitos LED' : '6 unidades estándar'
-setNotice({ productId: product.id, ok: false, title: 'No se agregó: excede el límite', message: El máximo por envío es de ${maximum}. ${remaining === 0 ? 'Ya alcanzaste ese límite.' : remaining === 1 ? 'Puedes agregar 1 unidad más.' : Puedes agregar hasta ${remaining} unidades más.} })
-} else {
-setCart(current => ({ ...current, [product.id]: (current[product.id] ?? 0) + quantity }))
-setNotice({ productId: product.id, ok: true, title: quantity === 1 ? '¡Artículo aprobado!' : ¡${quantity} unidades aprobadas!, message: Agregaste ${quantity === 1 ? '1 unidad' : ${quantity} unidades} de «${product.name}» a tu envío. })
-setTimeout(() => {
-const el = document.getElementById('caja-envio')
-if (el) {
-el.scrollIntoView()
-window.scrollBy(0, -10)
-}
-}, 300)
-}
-}
-function remove(product: Product, all = false) {
-setCart(current => ({ ...current, [product.id]: all ? 0 : Math.max(0, (current[product.id] ?? 0) - 1) }))
-setNotice(null)
-}
-function reset() {
-setCart({})
-setFilter('all')
-setNotice(null)
-modal.current?.close()
-}
-function open(kind: 'rules' | 'success') {
-setDialog(kind)
-modal.current?.showModal()
-}
-function drop(event: DragEvent) {
-event.preventDefault()
-setDragOver(false)
-const product = products.find(item => item.id === event.dataTransfer.getData('text/plain'))
-if (product) add(product)
-}
-return (
-<button type="button" onClick={() => open('rules')} className={${buttonBase} px-2 text-[#d8cde9] hover:bg-[#2a223d] sm:px-3}> Reglas
-<button type="button" onClick={reset} className={${buttonBase} border border-[#403452] px-2 text-[#ede4fb] hover:bg-[#2a223d] sm:px-3}> Reiniciar
+  const [filter, setFilter] = useState<Country | 'all'>('all')
+  const [cart, setCart] = useState<Partial<Record<Art, number>>>({})
+  const [notice, setNotice] = useState<Notice | null>(null)
+  const [dragOver, setDragOver] = useState(false)
+  const [dialog, setDialog] = useState<'rules' | 'success'>('rules')
+  const [earnedProducts, setEarnedProducts] = useState<Art[]>([])
+  const [placedPieces, setPlacedPieces] = useState<number[]>([])
+  const [copied, setCopied] = useState(false)
+  const modal = useRef<HTMLDialogElement>(null)
 
+  const cartItems = products.filter(p => cart[p.id])
+  const standardCount = cartItems.reduce((s, p) => s + (p.smallPart ? 0 : cart[p.id] ?? 0), 0)
+  const smallPartCount = cartItems.reduce((s, p) => s + (p.smallPart ? cart[p.id] ?? 0 : 0), 0)
+  const count = standardCount + smallPartCount
+  const total = cartItems.reduce((s, p) => s + (cart[p.id] ?? 0) * p.price, 0)
+  const totalTaxes = cartItems.reduce((s, p) => s + estimateTaxes(p.price, cart[p.id] ?? 0).taxes, 0)
+  const availableMoves = Math.max(0, earnedProducts.length - placedPieces.length)
+  const puzzleCompleted = placedPieces.length >= 6
 
- SIMULADOR DE IMPORTACIONES
-El reto de losUS$200
-Explora el catálogo y arma un envío que pase la aduana del juego sin pagar impuestos.
-{rules.map(rule => 
-<span className={grid size-10 shrink-0 place-items-center rounded-xl ${rule.color}}>
-{rule.title}{rule.description}
-)}
-¿Cómo ganar el reto?
-1. Elige país: Selecciona artículos de Estados Unidos 🇺🇸.
-2. Arma tu caja: Toca el botón + (máx. 6 unidades y menos de US$200).
-3. Gana: Presiona el botón morado Validar envío.
+  const placePiece = (id: number) => { if (availableMoves > 0 && !placedPieces.includes(id)) setPlacedPieces(p => [...p, id]) }
+  const copyCoupon = () => { navigator.clipboard?.writeText(couponCode); setCopied(true); setTimeout(() => setCopied(false), 2500) }
 
- ZONA DE COMPRA
-Catálogo de artículos
-Prueba artículos de distintos países y descubre cuáles pasan.
-<button type="button" aria-pressed={filter === 'all'} onClick={() => setFilter('all')} className={${buttonBase} rounded-full border px-3.5 ${filter === 'all' ? 'border-[#bda2ff] bg-[#bda2ff] text-[#201334]' : 'border-[#3b304e] bg-[#1b1629] text-[#e5d9f3] hover:bg-[#302440]'}}>Todos
-{countries.map(country => <button type="button" key={country.id} aria-pressed={filter === country.id} onClick={() => setFilter(country.id)} className={${buttonBase} rounded-full border px-3.5 ${filter === country.id ? 'border-[#bda2ff] bg-[#bda2ff] text-[#201334]' : 'border-[#3b304e] bg-[#1b1629] text-[#e5d9f3] hover:bg-[#302440]'}}>{country.name})}
+  function add(product: Product, quantity = 1) {
+    const newTotal = total + product.price * quantity
+    if (newTotal > courierMaxUsd) {
+      setNotice({ productId: product.id, ok: false, title: 'Supera el tope de Envío Urgente', message: `El envío urgente permite hasta ${money(courierMaxUsd)} por despacho.` })
+    } else if ((product.smallPart ? smallPartCount : standardCount) + quantity > (product.smallPart ? smallPartLimit : standardLimit)) {
+      setNotice({ productId: product.id, ok: false, title: 'Excede el límite de unidades', message: `Máximo ${product.smallPart ? '100 piezas pequeñas' : '6 unidades estándar'} por envío urgente.` })
+    } else {
+      setCart(c => ({ ...c, [product.id]: (c[product.id] ?? 0) + quantity }))
+      const isNewWin = !earnedProducts.includes(product.id) && earnedProducts.length < 6
+      if (isNewWin) setEarnedProducts(p => [...p, product.id])
+      const est = estimateTaxes(product.price, quantity)
+      setNotice({
+        productId: product.id, ok: true,
+        title: isNewWin ? '¡Cumple envío urgente + 1 ficha!' : '¡Agregado al envío urgente!',
+        message: est.isOver200 ? 'Paga 10% arancel + 19% IVA (hay artículos exentos, ¡pregúntanos!).' : '0% arancel + 19% IVA (el mismo IVA que te cobran en Colombia).',
+        taxEstimate: est,
+      })
+    }
+  }
 
-
-{products.filter(product => filter === 'all' || product.country === filter).map(product => (
-<article key={product.id} draggable onDragStart={event => { event.dataTransfer.setData('text/plain', product.id); event.dataTransfer.effectAllowed = 'copy' }} className="group min-w-0 cursor-grab overflow-hidden rounded-[17px] border border-[#382e4b] bg-[#1b1629] transition-colors hover:border-[#795ba9] active:cursor-grabbing">
-<div className="grid h-[130px] place-items-center border-b border-white/10" style={{ background: radial-gradient(ellipse at 49% 43%, ${product.tint} 24%, #191529 100%) }}>
-
-{countries.find(country => country.id === product.country)?.name}
-{product.name}
-{product.smallPart && Pieza pequeña · Excepción}
-
-<span className="font-display text-[17px] font-extrabold tracking-tight" style={{color: product.color}}>{money(product.price)}{product.smallPart && / ud.}
-<button type="button" aria-label={Agregar ${product.name} al envío} onClick={() => add(product)} className="grid size-11 place-items-center rounded-xl text-[#e4d2ff] hover:bg-[#3c2a57]">
-
-{product.trialQuantity !== undefined && <button type="button" aria-label={Probar ${product.trialQuantity} unidades de ${product.name}} onClick={() => add(product, product.trialQuantity)} className={${buttonBase} mb-1 w-full border border-[#614982] bg-[#302241] text-[#e4d2ff] hover:bg-[#3c2a57]}>Probar {product.trialQuantity} unidades}
-{notice?.productId === product.id && (
-<div className={mb-1 rounded-lg px-2.5 py-2 text-sm lg:hidden ${notice.ok ? 'bg-[#18352f] text-[#beffe9]' : 'bg-[#3b2331] text-[#ffd2dc]'}}>
-{notice.title}
-{notice.message}
-{notice.ok && (
-<button
-type="button"
-onClick={() => open('success')}
-className="mt-2 w-full rounded-lg bg-[#bda2ff] px-3 py-1.5 text-center text-xs font-extrabold text-[#180e26] shadow"
->
-Ir a Validar envío ↓
-
-)}
-
-)}
-
-
-))}
-<aside id="caja-envio" aria-labelledby="shipment-title" className="rounded-[20px] border border-[#3b2e52] bg-[#1b1629] lg:sticky lg:top-4" onDragOver={(event) => { event.preventDefault(); event.dataTransfer.dropEffect = 'copy'; setDragOver(true) }} onDragLeave={() => setDragOver(false)} onDrop={drop}>
-
-
-Tu envíoControl de aduana
-<span aria-label={${count} artículos en el envío} className="grid min-w-8 place-items-center rounded-full bg-[#36264f] px-2 py-1 text-sm font-extrabold text-[#e3ceff]">{count}
-
-
-<div className={rounded-[15px] border border-dashed ${dragOver ? 'border-[#d0b4ff] bg-[#322249]' : 'border-[#5a4678] bg-[#171224]'}}>
-{count === 0 ? 
-{dragOver ? 'Suelta el artículo aquí' : 'Tu envío está vacío'}
-Arrastra un artículo aquí o toca el botón + para agregarlo.
- : 
-{cartItems.map(product => 
-
-<span className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-lg" style={{ background: product.tint }}>
-{product.name}{cart[product.id]} × {money(product.price)}
-<button type="button" aria-label={Quitar una unidad de ${product.name}} onClick={() => remove(product)} className="grid size-11 shrink-0 place-items-center rounded-lg text-[#d7c3ef] hover:bg-[#36264f]">
-
-{product.smallPart && (cart[product.id] ?? 0) > 1 && <button type="button" aria-label={Quitar todas las unidades de ${product.name}} onClick={() => remove(product, true)} className={${buttonBase} mt-1 text-[#d7c3ef] hover:bg-[#36264f]}>Quitar lote}
-)}
-}
-
-
-Unidades estándar{standardCount} / {standardLimit}
-Piezas pequeñas{smallPartCount} / {smallPartLimit}
-
-
-{notice && <div className={mt-3 flex gap-2 rounded-xl border p-3 text-sm ${notice.ok ? 'border-[#305f55] bg-[#18352f] text-[#beffe9]' : 'border-[#804859] bg-[#3b2331] text-[#ffd2dc]'}}>
-<Icon name={notice.ok ? 'check' : 'info'} size={17}/>{notice.title}{notice.message}{notice.taxEstimate && }
-}
-
-Total artículos{money(total)}
-No paga impuestos (0% arancel y 0% IVA). El transporte es adicional según el peso.
-<button type="button" onClick={() => open('success')} disabled={!count} className={${mainButton} mt-3 w-full justify-between disabled:cursor-not-allowed disabled:bg-[#30253f] disabled:text-[#bcaccf]}> Validar envío
-
-
- Simulación educativa. Las reglas del reto no sustituyen la normativa aduanera real.
-<dialog ref={modal} aria-labelledby="dialog-title" onClick={event => { if (event.target === event.currentTarget) modal.current?.close() }} className="m-auto w-[calc(100%-2rem)] max-w-[460px] rounded-[22px] border border-[#674b91] bg-[#221931] p-0 text-[#f7f3ff] backdrop:bg-[#080612]/80">
-
-
-<Icon name={dialog === 'rules' ? 'help' : 'check'} size={24}/>
-<button type="button" autoFocus aria-label="Cerrar" onClick={() => modal.current?.close()} className="grid size-11 place-items-center rounded-xl text-[#e1d2f5] hover:bg-[#38294e]">
-
-{dialog === 'rules' ? 'Cómo jugar' : '¡Envío aprobado!'}
-{dialog === 'rules' ? {rules.map(rule => {rule.title}. {rule.description})} : Pasaste la aduana del juego sin impuestos. {count === 1 ? 'Tu artículo cumple' : Tus ${count} artículos cumplen} las reglas. El valor de los artículos es {money(total)}.}
-{dialog === 'success' && Este envío no paga impuestos (0% arancel y 0% IVA), pero recuerda que el valor mostrado es solo de los artículos: el transporte internacional es adicional y depende del peso de la mercancía.}
-
-{dialog === 'success' && <button type="button" onClick={() => modal.current?.close()} className={${buttonBase} border border-[#58456e] hover:bg-[#38294e]}>Seguir jugando}
-<button type="button" className={mainButton} onClick={dialog === 'rules' ? () => modal.current?.close() : reset}>{dialog === 'rules' ? '¡A jugar!' : 'Nuevo envío'}
-{count > 0 && (
-        <div className="fixed inset-x-0 bottom-0 z-50 border-t border-[#8b5cf6] bg-[#221636] p-3 shadow-2xl lg:hidden">
-          <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
-            <div className="min-w-0">
-              <p className="text-xs font-bold text-[#9ef5d8]">✓ {count === 1 ? '1 artículo aprobado' : `${count} artículos aprobados`}</p>
-              <p className="text-sm font-extrabold text-white">Total: {money(total)} <span className="text-xs font-normal text-[#c8bcd9]">(+ flete)</span></p>
+  const remove = (product: Product, all = false) => { setCart(c => ({ ...c, [product.id]: all ? 0 : Math.max(0, (c[product.id] ?? 0) - 1) })); setNotice(null) }
+  const reset = () => { setCart({}); setFilter('all'); setNotice(null); setEarnedProducts([]); setPlacedPieces([]); setCopied(false); modal.current?.close() }
+  const open = (kind: 'rules' | 'success') => { setDialog(kind); modal.current?.showModal() }
+  const drop = (e: DragEvent) => { e.preventDefault(); setDragOver(false); const p = products.find(i => i.id === e.dataTransfer.getData('text/plain')); if (p) add(p) }
+  return (
+    <div className="min-h-screen bg-[#100e1b] pb-24 text-[#f7f3ff] lg:pb-8">
+      <header className="border-b border-[#2a243b] bg-[#151122]">
+        <div className="mx-auto flex min-h-[72px] max-w-[1360px] flex-wrap items-center justify-between gap-4 px-4 py-2 sm:px-8">
+          <div className="flex items-center gap-3">
+            <span className="grid size-10 place-items-center rounded-[13px] bg-[#bda2ff] text-[#21123f]"><Icon name="box" size={23}/></span>
+            <div className="flex items-center justify-center rounded-xl bg-white/95 px-2.5 py-1 shadow-md">
+              <iframe src="/logo-v-alas-animado.html" title="Logo" className="pointer-events-none h-10 w-28 overflow-hidden border-0" />
             </div>
-            <button
-              type="button"
-              onClick={() => open('success')}
-              className="shrink-0 rounded-xl bg-[#bda2ff] px-4 py-2.5 text-sm font-extrabold text-[#180e26] shadow-lg active:scale-95"
-            >
-              Validar envío →
-            </button>
+          </div>
+          <nav className="flex items-center gap-2">
+            <button type="button" onClick={() => open('rules')} className={`${buttonBase} px-3 text-[#d8cde9] hover:bg-[#2a223d]`}><Icon name="help" size={17}/> Condiciones</button>
+            <button type="button" onClick={reset} className={`${buttonBase} border border-[#403452] px-3 text-[#ede4fb] hover:bg-[#2a223d]`}><Icon name="reset" size={16}/> Reiniciar</button>
+          </nav>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-[1360px] px-4 pt-5 pb-12 sm:px-8">
+        <section className="rounded-[26px] border border-[#4c3672] bg-gradient-to-br from-[#2b1c47] to-[#1a122b] p-6 sm:p-9">
+          <span className="inline-block rounded-full border border-[#644893] bg-[#392653] px-3 py-1 text-xs font-extrabold tracking-widest text-[#ead8ff]">ENVÍO URGENTE A COLOMBIA</span>
+          <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Importar no sale <span className="text-[#c9a9ff]">costoso</span></h1>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#e1d5f4] sm:text-base">En Colombia también te cobran el <strong>19% de IVA</strong>. Aquí compras directo, aprovechas <strong>0% de arancel hasta US$200</strong> y armas tu paquete bajo las 4 reglas del envío urgente.</p>
+        </section>
+
+        <section className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-2xl border border-[#30283f] bg-[#1b1629] p-4"><p className="text-xs font-extrabold uppercase text-[#89ebce]">1. Peso</p><p className="mt-1 font-extrabold">Menos de {courierMaxLbs} lb (50 kg)</p></div>
+          <div className="rounded-2xl border border-[#30283f] bg-[#1b1629] p-4"><p className="text-xs font-extrabold uppercase text-[#d5baff]">2. Valor</p><p className="mt-1 font-extrabold">Menos de US${courierMaxUsd.toLocaleString('es')}</p><p className="text-xs text-[#c8bcd9]">Hasta US$200: 0% arancel + 19% IVA.</p></div>
+          <div className="rounded-2xl border border-[#30283f] bg-[#1b1629] p-4"><p className="text-xs font-extrabold uppercase text-[#ffc487]">3. Medidas</p><p className="mt-1 font-extrabold">Menos de 1,50 m ({courierMaxCm} cm)</p></div>
+          <div className="rounded-2xl border border-[#30283f] bg-[#1b1629] p-4"><p className="text-xs font-extrabold uppercase text-[#f3b6e5]">4. Cantidad</p><p className="mt-1 font-extrabold">Máx. 6 unidades por envío</p><p className="text-xs text-[#c8bcd9]">Hay artículos exentos: ¡pregúntanos!</p></div>
+        </section>
+
+        <section className="mt-5 rounded-2xl border border-[#8b5cf6]/60 bg-[#221536] p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-lg font-extrabold text-white">🧩 Rompecabezas del Cupón ({placedPieces.length}/6 fichas)</h2>
+              <p className="text-xs text-[#d7cae7] sm:text-sm">Agrega 6 artículos distintos y toca las fichas iluminadas para ganar <strong>1 libra gratis</strong>.</p>
+            </div>
+            {availableMoves > 0 && <span className="animate-bounce rounded-full bg-[#83eec4] px-3 py-1 text-xs font-extrabold text-[#102b24]">✨ {availableMoves} {availableMoves === 1 ? 'ficha lista' : 'fichas listas'}</span>}
+          </div>
+          <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
+            {puzzlePieces.map(piece => {
+              const isPlaced = placedPieces.includes(piece.id)
+              const canPlace = !isPlaced && availableMoves > 0
+              return (
+                <button key={piece.id} type="button" disabled={!canPlace} onClick={() => placePiece(piece.id)} className={`flex min-h-[74px] flex-col items-center justify-center rounded-xl border p-2 text-center ${isPlaced ? 'border-[#83eec4] bg-[#183b33] text-white' : canPlace ? 'animate-pulse border-[#bda2ff] bg-[#362254] text-[#f3eaff]' : 'border-[#342849] bg-[#140f21] text-[#786891]'}`}>
+                  <span className="text-xl">{isPlaced ? piece.label : canPlace ? '🧩' : '🔒'}</span>
+                  <span className="mt-1 text-[11px] font-extrabold">{isPlaced ? piece.text : canPlace ? 'Encajar ficha' : `Ficha ${piece.id + 1}`}</span>
+                </button>
+              )
+            })}
+          </div>
+          {puzzleCompleted && (
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#83eec4] bg-[#13332b] p-4">
+              <div>
+                <p className="text-sm font-extrabold text-[#9ef5d8]">🎉 ¡Ganaste 1 libra gratis!</p>
+                <p className="text-xs text-[#e2d5f3]">Válido <strong>una (1) sola vez por cliente</strong> en envíos <strong>superiores a 3 lb</strong> (desde 4 lb).</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="rounded-lg border border-dashed border-[#83eec4] bg-[#0d221d] px-3 py-1.5 font-mono text-sm font-extrabold">{couponCode}</span>
+                <button type="button" onClick={copyCoupon} className="rounded-lg bg-[#83eec4] px-3 py-1.5 text-xs font-extrabold text-[#0f2922]">{copied ? '¡Copiado! ✓' : 'Copiar'}</button>
+              </div>
+            </div>
+          )}
+        </section>
+
+        <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_360px]">
+          <section>
+            <h2 className="text-2xl font-extrabold">Catálogo de artículos</h2>
+            <div className="mt-3 mb-4 flex flex-wrap gap-2">
+              <button type="button" onClick={() => setFilter('all')} className={`${buttonBase} rounded-full border px-3.5 ${filter === 'all' ? 'border-[#bda2ff] bg-[#bda2ff] text-[#201334]' : 'border-[#3b304e] bg-[#1b1629]'}`}>Todos</button>
+              {countries.map(c => <button type="button" key={c.id} onClick={() => setFilter(c.id)} className={`${buttonBase} rounded-full border px-3.5 ${filter === c.id ? 'border-[#bda2ff] bg-[#bda2ff] text-[#201334]' : 'border-[#3b304e] bg-[#1b1629]'}`}><Flag country={c.id}/>{c.name}</button>)}
+            </div>
+            <div className="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
+              {products.filter(p => filter === 'all' || p.country === filter).map(product => (
+                <article key={product.id} className="rounded-2xl border border-[#382e4b] bg-[#1b1629] p-4">
+                  <div className="flex items-center justify-between">
+                    <ProductArt product={product}/>
+                    <span className={`rounded-md px-2 py-0.5 text-xs font-bold ${product.price <= dutyFreeLimit ? 'bg-[#163b38] text-[#89ebce]' : 'bg-[#392841] text-[#f3b6e5]'}`}>{product.price <= dutyFreeLimit ? '0% Arancel' : '10% Arancel'}</span>
+                  </div>
+                  <div className="mt-3 flex items-center gap-2 text-xs text-[#d7cae7]"><Flag country={product.country}/>{countries.find(c => c.id === product.country)?.name}</div>
+                  <h3 className="mt-1 font-extrabold">{product.name}</h3>
+                  <div className="mt-2 flex items-center justify-between">
+                    <span className="text-lg font-extrabold" style={{ color: product.color }}>{money(product.price)}</span>
+                    <button type="button" onClick={() => add(product)} className="grid size-10 place-items-center rounded-xl border border-[#614982] bg-[#302241] text-[#e4d2ff] hover:bg-[#3c2a57]"><Icon name="plus" size={18}/></button>
+                  </div>
+                  {notice?.productId === product.id && (
+                    <div className={`mt-2 rounded-lg p-2.5 text-xs ${notice.ok ? 'bg-[#18352f] text-[#beffe9]' : 'bg-[#3b2331] text-[#ffd2dc]'}`}>
+                      <p className="font-bold">{notice.title}</p>
+                      <p className="mt-0.5">{notice.message}</p>
+                      {notice.ok && <button type="button" onClick={() => open('success')} className="mt-2 w-full rounded-lg bg-[#bda2ff] py-1.5 font-extrabold text-[#180e26] lg:hidden">Ver resumen →</button>}
+                    </div>
+                  )}
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <aside id="caja-envio" className="rounded-2xl border border-[#3b2e52] bg-[#1b1629] p-5 lg:sticky lg:top-4">
+            <h2 className="text-xl font-extrabold">Tu envío ({count})</h2>
+            {count === 0 ? <p className="mt-3 text-sm text-[#c8bcd9]">Toca el botón + en los artículos para simular tu envío urgente.</p> : (
+              <ul className="mt-3 space-y-2">{cartItems.map(p => (
+                <li key={p.id} className="flex items-center justify-between border-b border-[#372b48] pb-2 text-sm">
+                  <span>{p.name} ({cart[p.id]}×)</span>
+                  <button type="button" onClick={() => remove(p)} className="p-1 text-[#d7c3ef]"><Icon name="trash" size={16}/></button>
+                </li>
+              ))}</ul>
+            )}
+            <div className="mt-4 space-y-1 border-t border-[#382c4b] pt-3 text-sm">
+              <div className="flex justify-between"><span>Artículos:</span><strong>{money(total)}</strong></div>
+              <div className="flex justify-between text-[#c8bcd9]"><span>Impuestos est.:</span><strong>{money(totalTaxes)}</strong></div>
+            </div>
+            <p className="mt-2 text-xs text-[#c8bcd9]">El transporte es adicional según el peso. Hay artículos exentos: <strong>¡pregúntanos!</strong></p>
+            <button type="button" onClick={() => open('success')} disabled={!count} className={`${mainButton} mt-4 w-full disabled:opacity-40`}>Validar envío →</button>
+          </aside>
+        </div>
+      </main>
+
+      <dialog ref={modal} onClick={e => { if (e.target === e.currentTarget) modal.current?.close() }} className="m-auto w-[calc(100%-2rem)] max-w-[460px] rounded-2xl border border-[#674b91] bg-[#221931] p-6 text-[#f7f3ff] backdrop:bg-black/80">
+        <h2 className="text-2xl font-extrabold">{dialog === 'rules' ? 'Condiciones Envío Urgente' : '¡Envío urgente válido!'}</h2>
+        {dialog === 'rules' ? (
+          <ul className="mt-3 space-y-2 text-sm text-[#e2d5f3]">{rules.map(r => <li key={r.title}><strong>{r.title}:</strong> {r.description}</li>)}</ul>
+        ) : (
+          <div className="mt-3 space-y-2 text-sm text-[#e2d5f3]">
+            <p>Tu envío cumple las reglas ({count} artículos). Artículos: <strong>{money(total)}</strong> + impuestos est.: <strong>{money(totalTaxes)}</strong>.</p>
+            <p>Recuerda: <strong>en Colombia también pagarías ese mismo 19% de IVA</strong>. El transporte es adicional según el peso y <strong>hay artículos que se vienen exentos: ¡pregúntanos por el tuyo!</strong></p>
+          </div>
+        )}
+        <div className="mt-5 flex justify-end gap-2">
+          {dialog === 'success' && <button type="button" onClick={() => modal.current?.close()} className={`${buttonBase} border border-[#58456e]`}>Seguir jugando</button>}
+          <button type="button" className={mainButton} onClick={dialog === 'rules' ? () => modal.current?.close() : reset}>{dialog === 'rules' ? '¡Entendido!' : 'Nuevo envío'}</button>
+        </div>
+      </dialog>
+
+      {count > 0 && (
+        <div className="fixed inset-x-0 bottom-0 z-50 border-t border-[#8b5cf6] bg-[#221636] p-3 lg:hidden">
+          <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
+            <div className="text-xs"><p className="font-bold text-[#9ef5d8]">✓ {count} art. • 🧩 {placedPieces.length}/6</p><p className="text-sm font-extrabold">{money(total)} + {money(totalTaxes)} imp.</p></div>
+            <button type="button" onClick={() => open('success')} className="rounded-xl bg-[#bda2ff] px-4 py-2 text-sm font-extrabold text-[#180e26]">Validar envío →</button>
           </div>
         </div>
       )}
-
-
-
-)
+    </div>
+  )
 }
